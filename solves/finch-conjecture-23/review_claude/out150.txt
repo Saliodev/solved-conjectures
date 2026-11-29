@@ -1,0 +1,104 @@
+naive k=2: first=[0, 1, 1, 2, 0, 1, 1, 2, 0, 1, 1, 2] z=9 mu=0 z-mu=9
+   fast: {'status': 'cap', 'z': 9, 'mu': 0, 'G': 1, 'dis_after': False, 's': 5, 'xs1': 2, 'xs2': 1, 'xs3': 1, 'xs4': 0, 'xs5': 0, 'xz2': 1, 'xz6': 1, 'xz1': 2, 'xz5': 2}
+naive k=3: first=[0, 0, 1, 1, 1, 2, 0, 1, 2, 2, 0, 1] z=11 mu=5 z-mu=6
+   fast: {'status': 'cap', 'z': 11, 'mu': 5, 'G': 1, 'dis_after': False, 's': 7, 'xs1': 2, 'xs2': 1, 'xs3': 1, 'xs4': 1, 'xs5': 0, 'xz2': 2, 'xz6': 1, 'xz1': 2, 'xz5': 2}
+naive k=6: first=[0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2] z=24 mu=18 z-mu=6
+   fast: {'status': 'cap', 'z': 24, 'mu': 18, 'G': 2, 'dis_after': False, 's': 16, 'xs1': 2, 'xs2': 1, 'xs3': 0, 'xs4': 2, 'xs5': 1, 'xz2': 1, 'xz6': 2, 'xz1': 2, 'xz5': 2}
+naive k=7: first=[0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1] z=39 mu=33 z-mu=6
+   fast: {'status': 'cap', 'z': 39, 'mu': 33, 'G': 2, 'dis_after': False, 's': 31, 'xs1': 2, 'xs2': 1, 'xs3': 1, 'xs4': 1, 'xs5': 0, 'xz2': 2, 'xz6': 1, 'xz1': 2, 'xz5': 2}
+naive k=10: first=[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1] z=82 mu=76 z-mu=6
+   fast: {'status': 'cap', 'z': 82, 'mu': 76, 'G': 3, 'dis_after': False, 's': 70, 'xs1': 2, 'xs2': 1, 'xs3': 0, 'xs4': 2, 'xs5': 2, 'xz2': 1, 'xz6': 2, 'xz1': 2, 'xz5': 2}
+naive k=11: first=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1] z=62 mu=56 z-mu=6
+   fast: {'status': 'cap', 'z': 62, 'mu': 56, 'G': 3, 'dis_after': False, 's': 50, 'xs1': 2, 'xs2': 1, 'xs3': 1, 'xs4': 1, 'xs5': 0, 'xz2': 2, 'xz6': 1, 'xz1': 2, 'xz5': 2}
+naive k=14: first=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] z=140 mu=134 z-mu=6
+   fast: {'status': 'cap', 'z': 140, 'mu': 134, 'G': 4, 'dis_after': False, 's': 124, 'xs1': 2, 'xs2': 1, 'xs3': 0, 'xs4': 2, 'xs5': 1, 'xz2': 1, 'xz6': 2, 'xz1': 2, 'xz5': 2}
+naive k=15: first=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] z=85 mu=79 z-mu=6
+   fast: {'status': 'cap', 'z': 85, 'mu': 79, 'G': 4, 'dis_after': False, 's': 69, 'xs1': 2, 'xs2': 1, 'xs3': 1, 'xs4': 1, 'xs5': 0, 'xz2': 2, 'xz6': 1, 'xz1': 2, 'xz5': 2}
+naive k=18: first=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] z=None mu=19996 z-mu=None
+   fast: {'status': 'cycle_no_capture', 'at': 3583}
+naive k=19: first=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] z=182 mu=176 z-mu=6
+   fast: {'status': 'cap', 'z': 182, 'mu': 176, 'G': 5, 'dis_after': False, 's': 162, 'xs1': 2, 'xs2': 2, 'xs3': 2, 'xs4': 1, 'xs5': 0, 'xz2': 2, 'xz6': 1, 'xz1': 2, 'xz5': 2}
+naive k=22: first=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] z=566 mu=560 z-mu=6
+   fast: {'status': 'cap', 'z': 566, 'mu': 560, 'G': 6, 'dis_after': False, 's': 542, 'xs1': 2, 'xs2': 1, 'xs3': 0, 'xs4': 2, 'xs5': 1, 'xz2': 1, 'xz6': 2, 'xz1': 2, 'xz5': 2}
+naive k=23: first=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] z=None mu=19996 z-mu=None
+   fast: {'status': 'cycle_no_capture', 'at': 21253}
+k=3 G=1 z=11 mu=5 z-mu=6 s=7 s>=2k-1=True
+k=6 G=2 z=24 mu=18 z-mu=6 s=16 s>=2k-1=True local_ok=True
+k=7 G=2 z=39 mu=33 z-mu=6 s=31 s>=2k-1=True local_ok=True
+k=10 G=3 z=82 mu=76 z-mu=6 s=70 s>=2k-1=True local_ok=True
+k=11 G=3 z=62 mu=56 z-mu=6 s=50 s>=2k-1=True local_ok=True
+k=14 G=4 z=140 mu=134 z-mu=6 s=124 s>=2k-1=True local_ok=True
+k=15 G=4 z=85 mu=79 z-mu=6 s=69 s>=2k-1=True local_ok=True
+k=18 cycle (period != 4) detected by block 3583, no capture
+k=19 G=5 z=182 mu=176 z-mu=6 s=162 s>=2k-1=True local_ok=True
+k=22 G=6 z=566 mu=560 z-mu=6 s=542 s>=2k-1=True local_ok=True
+k=23 cycle (period != 4) detected by block 21253, no capture
+k=26 G=7 z=343 mu=337 z-mu=6 s=315 s>=2k-1=True local_ok=True
+k=27 G=7 z=320 mu=314 z-mu=6 s=292 s>=2k-1=True local_ok=True
+k=30 G=8 z=1808 mu=1802 z-mu=6 s=1776 s>=2k-1=True local_ok=True
+k=31 G=8 z=754 mu=748 z-mu=6 s=722 s>=2k-1=True local_ok=True
+k=34 G=9 z=1135 mu=1129 z-mu=6 s=1099 s>=2k-1=True local_ok=True
+k=35 cycle (period != 4) detected by block 111511, no capture
+k=38 G=10 z=2779 mu=2773 z-mu=6 s=2739 s>=2k-1=True local_ok=True
+k=39 G=10 z=3172 mu=3166 z-mu=6 s=3132 s>=2k-1=True local_ok=True
+k=42 cycle (period != 4) detected by block 80515, no capture
+k=43 G=11 z=2601 mu=2595 z-mu=6 s=2557 s>=2k-1=True local_ok=True
+k=46 G=12 z=861 mu=855 z-mu=6 s=813 s>=2k-1=True local_ok=True
+k=47 G=12 z=8970 mu=8964 z-mu=6 s=8922 s>=2k-1=True local_ok=True
+k=50 cycle (period != 4) detected by block 11801, no capture
+k=51 cycle (period != 4) detected by block 22135, no capture
+k=54 G=14 z=16891 mu=16885 z-mu=6 s=16835 s>=2k-1=True local_ok=True
+k=55 cycle (period != 4) detected by block 873951, no capture
+k=58 G=15 z=17820 mu=17814 z-mu=6 s=17760 s>=2k-1=True local_ok=True
+k=59 G=15 z=4951 mu=4945 z-mu=6 s=4891 s>=2k-1=True local_ok=True
+k=62 G=16 z=14847 mu=14841 z-mu=6 s=14783 s>=2k-1=True local_ok=True
+k=63 cycle (period != 4) detected by block 123355, no capture
+k=66 G=17 z=6937 mu=6931 z-mu=6 s=6869 s>=2k-1=True local_ok=True
+k=67 G=17 z=6145 mu=6139 z-mu=6 s=6077 s>=2k-1=True local_ok=True
+k=70 G=18 z=12285 mu=12279 z-mu=6 s=12213 s>=2k-1=True local_ok=True
+k=71 G=18 z=6498 mu=6492 z-mu=6 s=6426 s>=2k-1=True local_ok=True
+k=74 cycle (period != 4) detected by block 1144855, no capture
+k=75 G=19 z=3926 mu=3920 z-mu=6 s=3850 s>=2k-1=True local_ok=True
+k=78 cycle (period != 4) detected by block 1976131, no capture
+k=79 G=20 z=18340 mu=18334 z-mu=6 s=18260 s>=2k-1=True local_ok=True
+k=82 cycle (period != 4) detected by block 2058775, no capture
+k=83 G=21 z=45756 mu=45750 z-mu=6 s=45672 s>=2k-1=True local_ok=True
+k=86 G=22 z=30478 mu=30472 z-mu=6 s=30390 s>=2k-1=True local_ok=True
+k=87 G=22 z=23839 mu=23833 z-mu=6 s=23751 s>=2k-1=True local_ok=True
+k=90 G=23 z=31609 mu=31603 z-mu=6 s=31517 s>=2k-1=True local_ok=True
+k=91 G=23 z=32497 mu=32491 z-mu=6 s=32405 s>=2k-1=True local_ok=True
+k=94 cycle (period != 4) detected by block 9264171, no capture
+k=95 G=24 z=60915 mu=60909 z-mu=6 s=60819 s>=2k-1=True local_ok=True
+k=98 cycle (period != 4) detected by block 39956071, no capture
+k=99 G=25 z=35653 mu=35647 z-mu=6 s=35553 s>=2k-1=True local_ok=True
+k=102 G=26 z=210266 mu=210260 z-mu=6 s=210162 s>=2k-1=True local_ok=True
+k=103 G=26 z=93411 mu=93405 z-mu=6 s=93307 s>=2k-1=True local_ok=True
+k=106 G=27 z=29761 mu=29755 z-mu=6 s=29653 s>=2k-1=True local_ok=True
+k=107 cycle (period != 4) detected by block 5350322, no capture
+k=110 G=28 z=332265 mu=332259 z-mu=6 s=332153 s>=2k-1=True local_ok=True
+k=111 G=28 z=427384 mu=427378 z-mu=6 s=427272 s>=2k-1=True local_ok=True
+k=114 G=29 z=157883 mu=157877 z-mu=6 s=157767 s>=2k-1=True local_ok=True
+k=115 G=29 z=115429 mu=115423 z-mu=6 s=115313 s>=2k-1=True local_ok=True
+k=118 G=30 z=216444 mu=216438 z-mu=6 s=216324 s>=2k-1=True local_ok=True
+k=119 G=30 z=532676 mu=532670 z-mu=6 s=532556 s>=2k-1=True local_ok=True
+k=122 G=31 z=280217 mu=280211 z-mu=6 s=280093 s>=2k-1=True local_ok=True
+k=123 G=31 z=211540 mu=211534 z-mu=6 s=211416 s>=2k-1=True local_ok=True
+k=126 G=32 z=29784 mu=29778 z-mu=6 s=29656 s>=2k-1=True local_ok=True
+k=127 cycle (period != 4) detected by block 29391103, no capture
+k=130 G=33 z=27696 mu=27690 z-mu=6 s=27564 s>=2k-1=True local_ok=True
+k=131 G=33 z=348560 mu=348554 z-mu=6 s=348428 s>=2k-1=True local_ok=True
+k=134 UNDETERMINED up to n=64985579
+k=135 G=34 z=127694 mu=127688 z-mu=6 s=127558 s>=2k-1=True local_ok=True
+k=138 G=35 z=982304 mu=982298 z-mu=6 s=982164 s>=2k-1=True local_ok=True
+k=139 G=35 z=603765 mu=603759 z-mu=6 s=603625 s>=2k-1=True local_ok=True
+k=142 G=36 z=1115153 mu=1115147 z-mu=6 s=1115009 s>=2k-1=True local_ok=True
+k=143 G=36 z=239084 mu=239078 z-mu=6 s=238940 s>=2k-1=True local_ok=True
+k=146 UNDETERMINED up to n=61831877
+k=147 G=37 z=177326 mu=177320 z-mu=6 s=177178 s>=2k-1=True local_ok=True
+k=150 cycle (period != 4) detected by block 30188851, no capture
+
+capturing k: 56 [3, 6, 7, 10, 11, 14, 15, 19, 22, 26, 27, 30, 31, 34, 38, 39, 43, 46, 47, 54, 58, 59, 62, 66, 67, 70, 71, 75, 79, 83, 86, 87, 90, 91, 95, 99, 102, 103, 106, 110, 111, 114, 115, 118, 119, 122, 123, 126, 130, 131, 135, 138, 139, 142, 143, 147]
+non-capturing (cycle found): 16 [18, 23, 35, 42, 50, 51, 55, 63, 74, 78, 82, 94, 98, 107, 127, 150]
+undetermined: [134, 146]
+exceptions to z-mu=6 / local facts: []
+total time 156s

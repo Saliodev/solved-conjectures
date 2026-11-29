@@ -1,0 +1,5 @@
+leanprover/lean4:v4.36.0
+'finch23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finch23_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finch23_false_k2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_eq_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]

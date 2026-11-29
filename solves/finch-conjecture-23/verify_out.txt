@@ -1,0 +1,2 @@
+k 2 {'G': 1, 'z': 9, 'mu': 0, 's': 5, 'bL': 1, 'bP': None, 'xs4': 0, 's_ge': True}
+checked 46 capturing k in [2,119] (L=3000000); exceptions: 1  (k=2 is the expected one)

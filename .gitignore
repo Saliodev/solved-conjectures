@@ -1,0 +1,24 @@
+# LaTeX build products
+*.aux
+*.log
+# ...but keep the computation logs that proofs cite
+!solves/**/scripts/*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Python
+__pycache__/
+*.pyc
+
+# Lean / Lake
+.lake/
+lake-packages/
+
+# Large regenerable data (> 5 MB)
+
+# Secrets / local
+.env
+*.key

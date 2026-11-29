@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Finch's Conjecture 23 on a quadratic recurrence modulo 3:\\ true for every $k\ge 3$, false for $k=2$}
+\author{Salio\thanks{Driver: Claude Opus 5.5 (Anthropic). Referees: Claude (independent instance); an OpenAI GPT model. This text is AI-generated and has not been peer-reviewed by humans.}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $k\ge 2$ let $x_1=\dots=x_{k-1}=0$, $x_k=1$ and $x_n=x_{n-1}+x_{n-k}^2 \pmod 3$.
+For $k\equiv 2,3 \pmod 4$ with eventual period $N_A(k)=4$, S.~Finch conjectured that the capture point $z(k)$
+and the pre-period $\mu_A(k)$ satisfy $z-\mu=6$ (arXiv:2610.34300v1, Conjecture~23).
+We prove the conjecture for every $k\ge 3$ and show that it fails at the boundary value $k=2$, where $z-\mu=9$.
+The proof is a short local argument: the capturing run's own increments, read $k$ places back, together with the
+minimality of $z$, pin down the one free bit that decides where the last disagreement with the period-4 tail occurs.
+Both parts are formalized in Lean~4 with Mathlib; the only axioms used are \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
+\end{abstract}
+
+\section{Setting and statement}
+Fix $k\ge 2$ and define $x_n\in\Z/3$ by $x_1=\dots=x_{k-1}=0$, $x_k=1$ and
+$x_n=x_{n-1}+x_{n-k}^2$ for $n\ge k+1$. Put $b_n=[x_n\neq 0]\in\{0,1\}$. Since $c^2=[c\neq 0]$ in $\Z/3$, the increments
+$d_n:=x_n-x_{n-1}$ satisfy
+\begin{equation}\label{eq:inc}
+d_n=b_{n-k}\in\{0,1\}\qquad(n\ge k+1).
+\end{equation}
+Let $G=\lceil (k-1)/4\rceil$, so $k=4G-2$ if $k\equiv 2$ and $k=4G-1$ if $k\equiv 3 \pmod 4$.
+We use Finch's definitions~\cite{finch}:
+\begin{itemize}
+\item (Def.~15) A \emph{run with $g$ gaps} is a set of zeros $r, r+4,\dots,r+4g$ of $x$ with $r\ge k+1$ and no other zeros strictly between $r$ and $r+4g$.
+\item (Def.~21) The \emph{capture point} $z$ is the least index at which a run with $G$ gaps ends. Write $s=z-4G$ for its first zero.
+\item (Def.~22) The \emph{pre-period} $\mu$ is the least $\mu\ge 0$ with $x_{n+4}=x_n$ for all $n>\mu$. Equivalently, if some $n$ with $x_n\ne x_{n-4}$ exists, $\mu+4$ is the last such $n$; otherwise $\mu=0$.
+\item $N_A(k)$ is the least eventual period of $x$.
+\end{itemize}
+
+\begin{conjecture}[Finch, Conjecture 23]
+For every $k\equiv 2,3\pmod 4$ with $N_A(k)=4$, $z(k)-\mu_A(k)=6$.
+\end{conjecture}
+
+\begin{theorem}\label{thm:main}
+(a) The conjecture is false for $k=2$: there $z=9$, $\mu=0$ and $z-\mu=9$.
+(b) The conjecture is true for every $k\ge 3$.
+\end{theorem}
+
+When $N_A(k)=4$ the sequence is eventually the 4-cycle, whose zeros are spaced 4 apart forever, so by the ``only if''
+direction of Finch's Proposition~13 a run with $G$ gaps occurs and $z$ exists.
+
+\section{Proof}
+\subsection*{(a) The case $k=2$}
+The sequence is $0,1,1,2,0,1,1,2,\dots$, so $x_{n+4}=x_n$ for all $n\ge 1$ and $\mu=0$; also $N_A(2)=4$, as in
+Finch's own table. Here $G=1$ and a run must start at $r\ge 3$. The zeros with index $\ge 3$ are $5,9,13,\dots$, so the
+first run with one gap is $\{5,9\}$ and $z=9$. Hence $z-\mu=9\neq 6$. Finch's equivalent form also fails:
+$x_{z-2}=x_7=1=x_3=x_{z-6}$. Finch's listed evidence starts at $k=3$; this is a failure at the boundary of the
+hypothesis ``$k\ge 2$'', and the natural corrected statement is ``for all $k\ge 3$''.
+
+\subsection*{Step 0: blocks of the capturing run}
+Between consecutive zeros of the run, the block $x_t,\dots,x_{t+4}$ reads $0,1,\beta,2,0$ with $\beta\in\{1,2\}$:
+by~\eqref{eq:inc} each increment is $0$ or $1$, the four increments sum to $0$ mod $3$, and there are no interior zeros,
+so exactly one increment is $0$. Number the blocks $j=0,\dots,G-1$, block $j$ starting at $t_j=s+4j$, with middle entry
+$\beta_j$. Its increments are
+\[
+d_{t_j+1}=1,\quad d_{t_j+2}=\beta_j-1,\quad d_{t_j+3}=2-\beta_j,\quad d_{t_j+4}=1 .
+\]
+All these indices are $\ge s+1\ge k+2$, so by~\eqref{eq:inc} each increment equals $b$ at the index $k$ places back.
+
+\subsection*{Step 1: $k\equiv 2\pmod 4$, $k=4G-2\ge 6$}
+Shifting by $-k=-4G+2$, the four increments of block $j$ equal
+$b_{s+4(j-G)+3}=1$, $b_{s+4(j-G+1)}=\beta_j-1$, $b_{s+4(j-G+1)+1}=2-\beta_j$ and $b_{s+4(j-G+1)+2}=1$.
+\begin{itemize}
+\item Last block ($j=G-1$): $b_s=\beta_{G-1}-1$. Since $x_s=0$, $\beta_{G-1}=1$.
+\item Block $j=G-2$: $b_{s-4}=\beta_{G-2}-1$ and $b_{s-3}=2-\beta_{G-2}$; also $b_{s-2}=1$ (fourth row, $j=G-2$) and
+$b_{s-1}=1$ (first row, $j=G-1$).
+\end{itemize}
+\emph{Claim: $b_{s-4}=1$.} Suppose $x_{s-4}=0$. Then $b_{s-3}=1$, so $x_{s-3},x_{s-2},x_{s-1}\neq 0$ and
+$s-4,s,\dots,z-4$ is a run with $G$ gaps ending at $z-4$. It is admissible: the first row at $j=0$ gives
+$x_{s-4G+3}\neq 0$, and since $x_n=0$ for $n\le k-1$ this forces $s-4G+3\ge k$, i.e.\ $s\ge 2k-1$; hence
+$s-4\ge 2k-5\ge k+1$ for $k\ge 6$. This contradicts the minimality of $z$. Therefore $\beta_{G-2}=2$ (and $x_{s-3}=0$).
+
+\subsection*{Step 2: $k\equiv 3\pmod 4$, $k=4G-1\ge 7$}
+Shifting by $-k=-4G+1$, the increments of block $j$ equal
+$b_{s+4(j-G)+2}=1$, $b_{s+4(j-G)+3}=\beta_j-1$, $b_{s+4(j-G+1)}=2-\beta_j$ and $b_{s+4(j-G+1)+1}=1$.
+\begin{itemize}
+\item Last block: $b_s=2-\beta_{G-1}=0$, so $\beta_{G-1}=2$, and $b_{s-1}=\beta_{G-1}-1=1$.
+\item Block $j=G-2$: $b_{s-5}=\beta_{G-2}-1$, $b_{s-4}=2-\beta_{G-2}$, $b_{s-3}=1$, $b_{s-2}=1$.
+\end{itemize}
+\emph{Claim: $\beta_{G-2}=1$.} If $\beta_{G-2}=2$ then $x_{s-4}=0$ while $x_{s-3},x_{s-2},x_{s-1}\neq0$, giving a run with
+$G$ gaps ending at $z-4$. As before $x_{s-4G+2}\neq 0$ gives $s\ge 2k-1$, so $s-4\ge k+1$; contradiction.
+
+\subsection*{Step 3: computing $\mu$ ($G\ge 2$)}
+Let $p$ be the 4-periodic solution of the recurrence (Finch, Prop.~12) with $p_z=0$: the cycle $(0,1,1,2)$ for
+$k\equiv 2$ and $(0,1,2,2)$ for $k\equiv 3$. On $[s,z]$ the sequences $b$ and $[p\ne0]$ have the same zero pattern, and
+$[z-k+1,z]\subseteq[s,z]$ because $4G+1\ge k$. So $x_z=p_z$ and $b_m=[p_m\neq0]$ on $[z-k+1,z]$, and by induction
+$x_n=x_{n-1}+b_{n-k}=p_{n-1}+[p_{n-k}\ne 0]=p_n$ for all $n\ge z$. Hence $x_{z+2}=\beta_{G-1}$ (by Steps 1--2).
+The last two blocks read $0,1,\beta_{G-2},2,0,1,\beta_{G-1},2,0$ on $[z-8,z]$, so
+$x_n=x_{n-4}$ for $n=z-1,\dots,z+3$, and for $n\ge z+4$ both lie in the periodic tail. But
+$x_{z-2}=\beta_{G-1}\neq\beta_{G-2}=x_{z-6}$. The last disagreement is at $n=z-2$, so $\mu=z-6$ and $z-\mu=6$.
+
+\subsection*{Step 4: $k=3$ ($G=1$)}
+This is the only $k\ge3$ in the two classes with $G=1$. The sequence is $0,0,1,1,1,2,0,1,2,2,0,\dots$; $z=11$ and the last
+disagreement is $x_9=2\neq x_5=1$, so $\mu=5$ and $z-\mu=6$, matching Finch's $\mu_A(3)=5$.
+Steps 1--4 cover every $k\ge 3$. \qed
+
+\begin{remark}
+This explains Finch's ``narrow door'': if $x_{s-4}$ were $0$, the run's own increments would force a $G$-gap run four
+steps earlier. Minimality of $z$ fixes the one free bit $\beta_{G-2}$, and that bit puts the last mismatch at $z-2$.
+\end{remark}
+
+\section{Verification}
+\begin{itemize}
+\item \textbf{Lean 4.} \texttt{Proof.lean} (Lean 4.36.0, Mathlib) defines the sequence, Defs.~15, 21, 22, $G$
+(proved equal to $\lceil (k-1)/4\rceil$) and $N_A(k)=4$ (least eventual period), and proves
+\texttt{finch23} ($z=\mu+6$ for $k\ge3$, $k\equiv 2,3$ mod 4, given a capture point),
+\texttt{finch23\_conjecture} (the literal statement under $N_A(k)=4$) and \texttt{finch23\_false\_k2}.
+There is no \texttt{sorry} and no \texttt{native\_decide}; \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+\item \textbf{Referee 1 (Claude, independent instance).} Verdict CONFIRMED with minor presentational fixes (all applied).
+Its own code checked every $k\le150$ in the two classes: 56 values capture, all with $z-\mu=6$; the rest provably never capture.
+\item \textbf{Referee 2 (an OpenAI GPT model).} Verdict CONFIRMED; it flagged one wrong sentence in a closing remark (not in the proof), since fixed.
+Its exact Brent-cycle audit for $k\le 100$ was re-run locally; all assertions pass.
+\item \textbf{Python.} \texttt{verify.py} checks $z-\mu=6$ and the derived local facts for all capturing $k\le119$.
+\item \textbf{Openness (G1).} At the time of writing, arXiv:2610.34300 had only v1 and we found no follow-up resolving the conjecture.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{finch} S.~Finch, \emph{Three Quadratic Recurrences Modulo 3: What We Can Prove and What We Can Guess},
+arXiv:2610.34300v1 [math.NT], 2026.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020.
+\end{thebibliography}
+\end{document}

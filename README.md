@@ -1,0 +1,60 @@
+# Solved Conjectures
+
+Results on open conjectures from the recent research literature. Each one comes with:
+- a short paper;
+- the full proof;
+- a **Lean 4** formalization;
+- independent referee reports;
+- the scripts that check it.
+
+> **Disclaimer.** The proofs, papers, code and referee reports here are AI-assisted. Every result is Lean-checked and reviewed by independent AI referees. **None of it has been peer-reviewed by humans yet.** Please report any problem you find via an issue.
+
+## Paper Showcase
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="solves/finch-conjecture-23/paper.pdf"><picture><img src="assets/papers/finch-conjecture-23-card.png" alt="First page of Finch's Conjecture 23 on a quadratic recurrence modulo 3" width="100%"></picture></a><br><strong>Finch's Conjecture 23 on a quadratic recurrence modulo 3: true for every k ≥ 3, false for k = 2</strong><br><a href="https://arxiv.org/abs/2610.34300v1">arXiv:2610.34300v1</a> · Proof + counterexample · Lean 4<br>For x<sub>n</sub> = x<sub>n−1</sub> + x<sub>n−k</sub>² mod 3, the gap between the capture point and the pre-period is exactly 6 for every k ≥ 3. At the boundary value k = 2 it is 9.</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+## Verification Ledger
+
+| Problem and source | Result | Lean 4 axioms | Referees | Artifacts |
+|---|---|---|---|---|
+| [Finch's Conjecture 23](solves/finch-conjecture-23/README.md) · [2610.34300v1](https://arxiv.org/abs/2610.34300v1) | Proof (k ≥ 3) + counterexample (k = 2) | `propext`, `Classical.choice`, `Quot.sound` | Claude (independent instance); OpenAI GPT model | [PDF](solves/finch-conjecture-23/paper.pdf) · [Lean](solves/finch-conjecture-23/Proof.lean) · [Proof](solves/finch-conjecture-23/PROOF.md) · [Python](solves/finch-conjecture-23/verify.py) · [Review 1](solves/finch-conjecture-23/REVIEW.md) · [Review 2](solves/finch-conjecture-23/review_gpt/REVIEW_GPT.md) |
+
+## Verification standard
+
+| Gate | What it means here |
+|---|---|
+| **1. The problem is open** | Before work starts, we check that the conjecture is still unresolved: the latest arXiv version, citing papers, other solved-conjecture collections, and a web search. |
+| **2. Statement audit** | A referee compares the Lean definitions, quantifiers and boundary cases with the source paper. |
+| **3. Lean kernel check** | A full Lean 4 + Mathlib proof with no `sorry` and no `native_decide`. `#print axioms` must list only `propext`, `Classical.choice` and `Quot.sound`. |
+| **4. Independent referees** | Separate AI instances re-derive the proof line by line. For Finch, one is a Claude instance and one is an OpenAI GPT model. Each writes its own checking code. |
+| **5. Independent calculation** | Standalone Python programs check the statement with exact arithmetic. |
+
+The referees are AI models. Their agreement is evidence of correctness, not a guarantee.
+
+## Reproducing
+
+Use **Lean 4.36.0** (`leanprover/lean4:v4.36.0`) with Mathlib. From inside a Lake project that depends on Mathlib:
+```bash
+lake env lean solves/finch-conjecture-23/Proof.lean
+```
+Expected output:
+```
+'finch23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finch23_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finch23_false_k2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_eq_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+**Python checks:** run `python verify.py` and `python review_gpt/audit.py` in the result's folder.
+
+**Paper:** `pdflatex paper.tex`, run twice.
+
+## Attribution and license
+- Author: Salio.
+- Driver: Claude Opus 5.5 (Anthropic).
+- Referees: Claude (independent instance) and an OpenAI GPT model.
+- License: code is MIT; text, papers and images are CC BY 4.0. See [LICENSE](LICENSE).
