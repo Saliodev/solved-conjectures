@@ -1,0 +1,13 @@
+{'p': 3, 'K': 1, 'periodic': True, 'u=ae++be-': True, 'c_(p+1)/2': 2, 'gu=-u_prime': True, 'last_nonzero_idx': 53, 'nonzero_in_last_quarter': 7}
+{'p': 7, 'K': 2, 'periodic': True, 'u=ae++be-': True, 'c_(p+1)/2': 3, 'gu=-u_prime': True, 'last_nonzero_idx': 293, 'nonzero_in_last_quarter': 36}
+{'p': 13, 'K': 8, 'periodic': True, 'u=ae++be-': True, 'c_(p+1)/2': 3, 'gu=-u_prime': True, 'last_nonzero_idx': 699, 'nonzero_in_last_quarter': 83}
+{'p': 17, 'K': 12, 'periodic': True, 'u=ae++be-': True, 'c_(p+1)/2': 16, 'gu=-u_prime': True, 'last_nonzero_idx': 699, 'nonzero_in_last_quarter': 82}
+{'p': 23, 'K': 18, 'periodic': True, 'u=ae++be-': True, 'c_(p+1)/2': 19, 'gu=-u_prime': True, 'last_nonzero_idx': 699, 'nonzero_in_last_quarter': 81}
+{'p': 37, 'K': 32, 'periodic': True, 'u=ae++be-': True, 'c_(p+1)/2': 12, 'gu=-u_prime': True, 'last_nonzero_idx': 699, 'nonzero_in_last_quarter': 84}
+{'p': 43, 'K': 38, 'periodic': True, 'u=ae++be-': True, 'c_(p+1)/2': 27, 'gu=-u_prime': True, 'last_nonzero_idx': 699, 'nonzero_in_last_quarter': 84}
+--- p = +-1 mod 5 (argument should not run) ---
+11 K= 0 roots [2, 4] c_(p+1)/2= 0
+19 K= 0 roots [12, 17] c_(p+1)/2= 4
+29 K= 0 roots [3, 12] c_(p+1)/2= 0
+31 K= 0 roots [22, 25] c_(p+1)/2= 10
+41 K= 0 roots [24, 38] c_(p+1)/2= 23
