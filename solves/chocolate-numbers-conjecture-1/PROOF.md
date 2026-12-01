@@ -81,5 +81,5 @@ Contradiction. ∎
 - Referee (same model family): all steps CONFIRMED; wording fix applied (review_claude_1/REVIEW.md).
 - G1: OPEN, no prior proof or method found (G1.md). Gaps: aiXiv, GitHub code search, Keigher-Pritchard / Katz p-curvature check.
 - Part II referee (same model family): all steps CONFIRMED (review_claude_2/REVIEW.md).
-- Lean (Proof.lean, 2026-12-01): Part I verified (riccati_int, partI_bound, partI; axioms propext, Classical.choice, Quot.sound; no sorry). Stated with the root hypothesis; the reciprocity link and Part II are not formalized.
-- Not yet: GPT (other-family) referee, Lean Part II, Conj. 2-3.
+- Lean (Proof.lean): Part I and Part II verified (partI, partII, partII_hyp_two_needed; axioms propext, Classical.choice, Quot.sound; no sorry). Stated with the root / no-root hypothesis; the reciprocity link is not formalized.
+- Not yet: GPT (other-family) referee, Conj. 2-3.

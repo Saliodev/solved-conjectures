@@ -26,7 +26,7 @@ The paper proved the cases p = 2, 5 and 11.
 
 | Check | Status |
 |---|---|
-| Lean 4 (`Proof.lean`) | **Part I verified**: `riccati_int`, `partI_bound` and `partI`, with axioms `propext`, `Classical.choice` and `Quot.sound` only, no `sorry` and no `native_decide`. Part I is stated with the root hypothesis; the step "a root exists iff p = 5 or p ≡ ±1 mod 5" is standard reciprocity and is not formalized. **Part II is not yet formalized** (in progress). |
+| Lean 4 (`Proof.lean`) | **Both parts verified**: `partI` (eventual vanishing when 4i²−2i−1 has a root mod p), `partII` (for p ≠ 2 with no root, B_n is not eventually 0), and `partII_hyp_two_needed` (p = 2 must be excluded there: the paper's p = 2 case). Axioms: `propext`, `Classical.choice`, `Quot.sound` only. No `sorry`, no `native_decide`. The step "a root exists iff p = 5 or p ≡ ±1 mod 5" is standard quadratic reciprocity and is not formalized. |
 | Referee 1 (Claude, independent instance) | Part I: all steps CONFIRMED ([report](review_claude_1/REVIEW.md)) |
 | Referee 2 (Claude, independent instance) | Part II: all steps CONFIRMED ([report](review_claude_2/REVIEW.md)) |
 | Second model family referee | Pending |

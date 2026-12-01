@@ -500,8 +500,242 @@ theorem partI (h : ∃ i : ZMod p, 4 * i ^ 2 - 2 * i - 1 = 0) :
 
 end PartI
 
+
+/-! ## Part II: the "only if" direction -/
+
+section PartII
+variable {p : ℕ} [Fact p.Prime]
+
+/-- `δ = D^p`, a derivation in characteristic `p` (it plays the role of `d_Y`). -/
+def δ (a : H (ZMod p)) : H (ZMod p) := (D : H (ZMod p) → H (ZMod p))^[p] a
+
+lemma iter_c (a : H (ZMod p)) (n m : ℕ) :
+    ((D : H (ZMod p) → H (ZMod p))^[n] a).c m = a.c (m + n) := by
+  induction n generalizing m with
+  | zero => rfl
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    show ((D : H (ZMod p) → H (ZMod p))^[n] a).c (m + 1) = _
+    rw [ih]; congr 1; omega
+
+lemma δ_c (a : H (ZMod p)) (m : ℕ) : (δ a).c m = a.c (m + p) := iter_c a p m
+
+lemma D_zero' : D (0 : H (ZMod p)) = 0 := by ext n; rfl
+
+lemma D_sum' (s : Finset (ℕ × ℕ)) (f : ℕ × ℕ → H (ZMod p)) :
+    D (∑ x ∈ s, f x) = ∑ x ∈ s, D (f x) := by
+  induction s using Finset.cons_induction with
+  | empty => rw [sum_empty, sum_empty, D_zero']
+  | cons a s h ih => rw [sum_cons, sum_cons, D_add, ih]
+
+lemma D_nsmul' (k : ℕ) (a : H (ZMod p)) : D (k • a) = k • D a := by ext n; rfl
+
+lemma leib (n : ℕ) (a b : H (ZMod p)) :
+    (D : H (ZMod p) → H (ZMod p))^[n] (a * b) =
+      ∑ ij ∈ antidiagonal n, n.choose ij.1 •
+        ((D : H (ZMod p) → H (ZMod p))^[ij.1] a * (D : H (ZMod p) → H (ZMod p))^[ij.2] b) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_antidiagonal_choose_succ_nsmul (M := H (ZMod p))
+      (fun i j => (D : H (ZMod p) → H (ZMod p))^[i] a * (D : H (ZMod p) → H (ZMod p))^[j] b) n]
+    rw [Function.iterate_succ_apply', ih, D_sum', ← sum_add_distrib]
+    refine sum_congr rfl fun ⟨i, j⟩ hij => ?_
+    rw [D_nsmul', D_mul_p, nsmul_add, n.choose_symm_of_eq_add (mem_antidiagonal.1 hij).symm,
+      Function.iterate_succ_apply', Function.iterate_succ_apply', add_comm]
+
+lemma δ_mul (a b : H (ZMod p)) : δ (a * b) = δ a * b + a * δ b := by
+  have hp := (Fact.out : p.Prime)
+  unfold δ
+  rw [leib, Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+    (fun i j => p.choose i • ((D : H (ZMod p) → H (ZMod p))^[i] a *
+      (D : H (ZMod p) → H (ZMod p))^[j] b)) p]
+  rw [sum_eq_add p 0 hp.ne_zero]
+  · simp only [Nat.choose_self, Nat.choose_zero_right, one_smul, Nat.sub_self, Nat.sub_zero,
+      Function.iterate_zero, id]
+  · intro i hi hne
+    have hi := mem_range.mp hi
+    have hd : ((p.choose i : ℕ) : H (ZMod p)) = 0 :=
+      (CharP.cast_eq_zero_iff (H (ZMod p)) p _).mpr
+        (hp.dvd_choose_self hne.2 (by omega))
+    rw [nsmul_eq_mul, hd, zero_mul]
+  · intro h; exact absurd (mem_range.mpr (by omega)) h
+  · intro h; exact absurd (mem_range.mpr (by omega)) h
+
+lemma δ_add (a b : H (ZMod p)) : δ (a + b) = δ a + δ b := by
+  ext n; simp only [δ_c, add_c]
+lemma δ_sub (a b : H (ZMod p)) : δ (a - b) = δ a - δ b := by
+  ext n; simp only [δ_c, sub_c]
+lemma δ_zero : δ (0 : H (ZMod p)) = 0 := by ext n; rw [δ_c]; rfl
+lemma δ_D (a : H (ZMod p)) : δ (D a) = D (δ a) := by
+  unfold δ; rw [← Function.iterate_succ_apply, Function.iterate_succ_apply']
+
+lemma const_mul_c (m : ℤ) (a : H (ZMod p)) (n : ℕ) :
+    ((m : H (ZMod p)) * a).c n = (m : ZMod p) * a.c n := by
+  rw [mul_c, sum_eq_single 0]
+  · simp
+  · intro k _ hk; simp [hk]
+  · intro h; simp at h
+
+lemma D_intCast (m : ℤ) : D (m : H (ZMod p)) = 0 := by
+  ext n; show ((m : H (ZMod p))).c (n + 1) = 0; simp
+
+lemma δ_intCast (m : ℤ) : δ (m : H (ZMod p)) = 0 := by
+  have hp := (Fact.out : p.Prime)
+  ext n; rw [δ_c, intCast_c, if_neg (by have := hp.pos; omega)]; rfl
+
+lemma c_ne (h : ∀ i : ZMod p, 4 * i ^ 2 - 2 * i - 1 ≠ 0) (j : ℕ) : (c j : ZMod p) ≠ 0 := by
+  induction j with
+  | zero => simp [c]
+  | succ j ih => rw [c]; push_cast; exact mul_ne_zero (h j) ih
+
+lemma c_per (j : ℕ) : (c (j + p) : ZMod p) = (c p : ZMod p) * c j := by
+  induction j with
+  | zero => rw [zero_add, show c 0 = 1 from rfl]; simp
+  | succ j ih =>
+    rw [show j + 1 + p = (j + p) + 1 by ring, c, c]; push_cast
+    rw [ih, ZMod.natCast_self, add_zero]; ring
+
+lemma u_per (n : ℕ) : (u (n + 2 * p) : ZMod p) = (c p : ZMod p) * u n := by
+  simp only [u]
+  rcases Nat.even_or_odd n with ⟨m, rfl⟩ | ⟨m, rfl⟩
+  · rw [if_pos (by omega), if_pos (by omega), show (m + m + 2 * p) / 2 = m + p by omega,
+      show (m + m) / 2 = m by omega, c_per]
+  · rw [if_neg (by omega), if_neg (by omega)]; simp
+
+lemma two_ne (hp2 : p ≠ 2) : (2 : ZMod p) ≠ 0 := by
+  have hp := (Fact.out : p.Prime)
+  intro h
+  have : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
+  rw [ZMod.natCast_eq_zero_iff] at this
+  have := Nat.le_of_dvd (by norm_num) this
+  have := hp.two_le
+  omega
+
+/-- **Part II.** If `p` is an odd prime and `4i² - 2i - 1` has no root mod `p`
+(equivalently `p ≡ ±2 mod 5`, `p ≠ 2`), then `B n ≢ 0 (mod p)` for infinitely many `n`. -/
+theorem partII (hp2 : p ≠ 2) (h : ∀ i : ZMod p, 4 * i ^ 2 - 2 * i - 1 ≠ 0) :
+    ¬ ∃ N, ∀ n ≥ N, (B n : ZMod p) = 0 := by
+  rintro ⟨N, hN⟩
+  have hp := (Fact.out : p.Prime)
+  obtain ⟨t, ht⟩ := hp.odd_of_ne_two hp2
+  set G := ψ p gH with hGd
+  set U := ψ p uH with hUd
+  have hUc : ∀ n, U.c n = (u n : ZMod p) := fun n => rfl
+  have hGU : G * U + D U = 0 := by
+    have : G * U = -D U := by
+      rw [hGd, hUd, ← ψ_mul, gu_eq]; ext m
+      exact Int.cast_neg (uH.c (m + 1))
+    rw [this, neg_add_cancel]
+  have hGs : Supp p G (2 * N) := by
+    intro n hn
+    show ((g n : ℤ) : ZMod p) = 0
+    simp only [g]; split_ifs
+    · exact hN _ (by omega)
+    · simp
+  have hK : (c p : ZMod p) ≠ 0 := c_ne h p
+  obtain ⟨W, hWd⟩ : ∃ W, δ U = W := ⟨_, rfl⟩
+  have hW : δ W = ((c p : ℤ) : H (ZMod p)) * U := by
+    ext n; rw [← hWd, δ_c, δ_c, const_mul_c, hUc, hUc, show n + p + p = n + 2 * p by ring, u_per]
+  have hδk : δ ((c p : ℤ) : H (ZMod p)) = 0 := δ_intCast _
+  have hDk : D ((c p : ℤ) : H (ZMod p)) = 0 := D_intCast _
+  have hγ : (c (t + 1) : ZMod p) ≠ 0 := c_ne h _
+  have hW1 : W.c 1 = (c (t + 1) : ZMod p) := by
+    rw [← hWd, δ_c, hUc]; simp only [u]; rw [if_pos (by omega)]; congr 3; omega
+  have hW0 : W.c 0 = 0 := by
+    rw [← hWd, δ_c, hUc]; simp only [u]; rw [if_neg (by omega)]; simp
+  have hU0 : U.c 0 = 1 := by rw [hUc]; simp [u_zero]
+  have hU1 : U.c 1 = 0 := by rw [hUc]; simp [u_one]
+  -- apply δ to `G U + U' = 0`
+  have h3 : δ G * U + G * W + D W = 0 := by
+    have := congrArg δ hGU
+    rwa [δ_add, δ_mul, δ_D, δ_zero, hWd] at this
+  -- the Wronskian `Ω = U W' - W U'` is δ-constant, equals `-(δG) U²`, and has constant term `≠ 0`
+  have hΩ : U * D W - W * D U = -(δ G * (U * U)) := by
+    have e1 : D U = -(G * U) := by rw [← sub_eq_zero, sub_neg_eq_add, add_comm]; exact hGU
+    have e2 : D W = -(δ G * U + G * W) := by
+      rw [← sub_eq_zero, sub_neg_eq_add, add_comm]; exact h3
+    rw [e1, e2]; ring
+  have hδΩ : δ (U * D W - W * D U) = 0 := by
+    rw [δ_sub, δ_mul, δ_mul, δ_D, δ_D, hWd, hW, D_mul_p, hDk]; ring
+  have hΩ0 : (U * D W - W * D U).c 0 = (c (t + 1) : ZMod p) := by
+    rw [sub_c, c0_mul, c0_mul]
+    show U.c 0 * W.c 1 - W.c 0 * U.c 1 = _
+    rw [hU0, hW1, hW0]; ring
+  have hΩs : Supp p (U * D W - W * D U) (p - 1) := by
+    intro n hn
+    have := congrArg (fun a : H (ZMod p) => a.c (n - p)) hδΩ
+    simp only [δ_c, zero_c] at this
+    rwa [Nat.sub_add_cancel (by omega)] at this
+  -- `a = δ G` is a D-polynomial with unit constant term, hence invertible among D-polynomials
+  have ha0 : (δ G).c 0 = -(c (t + 1) : ZMod p) := by
+    have := congrArg (fun a : H (ZMod p) => a.c 0) hΩ
+    simp only [neg_c, c0_mul, hU0, hΩ0] at this
+    rw [this]; ring
+  have has : Supp p (δ G) (2 * N) := fun n hn => by rw [δ_c]; exact hGs _ (by omega)
+  set m : ℤ := ((((-(c (t + 1) : ZMod p))⁻¹ : ZMod p).val : ℕ) : ℤ) with hmd
+  have hm : (m : ZMod p) = (-(c (t + 1) : ZMod p))⁻¹ := by
+    rw [hmd]; push_cast; exact ZMod.natCast_zmod_val _
+  set f := 1 - (m : H (ZMod p)) * δ G with hfd
+  have hf0 : f.c 0 = 0 := by
+    rw [hfd, sub_c, const_mul_c, hm, ha0, inv_mul_cancel₀ (neg_ne_zero.mpr hγ)]; simp
+  have hfs : Supp p f (2 * N) := by
+    intro n hn; rw [hfd, sub_c, const_mul_c, has n hn]; simp; omega
+  set V := ∑ j ∈ range p, f ^ j with hVd
+  have hinv : ((m : H (ZMod p)) * δ G) * V = 1 := by
+    have : (m : H (ZMod p)) * δ G = 1 - f := by rw [hfd]; ring
+    rw [this, hVd, mul_neg_geom_sum, frob p f hf0, sub_zero]
+  have hVs : Supp p V ((p - 1) * (2 * N)) :=
+    supp_sum _ _ _ fun k hk => supp_mono (supp_pow hfs k) (Nat.mul_le_mul_right _ (by omega))
+  have hms : Supp p (m : H (ZMod p)) 0 := by
+    intro n hn; simp; omega
+  -- hence `U²` is a D-polynomial
+  have hZ : U * U = -((m : H (ZMod p)) * V * (U * D W - W * D U)) := by
+    calc U * U = ((m : H (ZMod p)) * δ G * V) * (U * U) := by rw [hinv, one_mul]
+      _ = _ := by rw [hΩ]; ring
+  set M := 0 + (p - 1) * (2 * N) + (p - 1) with hMd
+  have hZs : Supp p (U * U) M := by
+    rw [hZ]; intro n hn
+    rw [neg_c, supp_mul (supp_mul hms hVs) hΩs n hn, neg_zero]
+  -- so `Y = U W` is a D-polynomial (since `δ(U²) = 2 U W` and `2 ≠ 0`)
+  have hYs : Supp p (U * W) M := by
+    intro n hn
+    have e := hZs (n + p) (by omega)
+    rw [← δ_c, δ_mul, hWd, mul_comm W U, add_c] at e
+    have : (2 : ZMod p) * (U * W).c n = 0 := by rw [two_mul]; exact e
+    exact (mul_eq_zero.mp this).resolve_left (two_ne hp2)
+  -- but `δ² Y = 4K Y` with `4K ≠ 0`
+  have hδδ : δ (δ (U * W)) = ((4 * c p : ℤ) : H (ZMod p)) * (U * W) := by
+    rw [δ_mul, hWd, hW, δ_add, δ_mul, δ_mul, δ_mul, hW, hδk, hWd]; push_cast; ring
+  have hper : ∀ n, (U * W).c (n + 2 * p) = (4 * c p : ZMod p) * (U * W).c n := by
+    intro n
+    have := congrArg (fun a : H (ZMod p) => a.c n) hδδ
+    simp only [δ_c, const_mul_c] at this
+    rw [show n + 2 * p = n + p + p by ring, this]; push_cast; ring
+  have hit : ∀ j, (U * W).c (1 + 2 * p * j) = (4 * c p : ZMod p) ^ j * (U * W).c 1 := by
+    intro j
+    induction j with
+    | zero => simp
+    | succ j ih => rw [show 1 + 2 * p * (j + 1) = (1 + 2 * p * j) + 2 * p by ring, hper, ih]; ring
+  have hY1 : (U * W).c 1 = (c (t + 1) : ZMod p) := by
+    simp [mul_c, sum_range_succ, hU0, hU1, hW1, hW0]
+  have h0 := hYs (1 + 2 * p * (M + 1)) (by nlinarith [hp.two_le])
+  rw [hit, hY1] at h0
+  have h4 : (4 * c p : ZMod p) ≠ 0 := by
+    refine mul_ne_zero ?_ hK
+    rw [show (4 : ZMod p) = 2 * 2 by norm_num]; exact mul_ne_zero (two_ne hp2) (two_ne hp2)
+  exact (mul_ne_zero (pow_ne_zero _ h4) hγ) h0
+
+/-- The hypothesis `p ≠ 2` in `partII` is necessary: `4i² - 2i - 1 = -1` has no root mod 2,
+yet `B n ≡ 0 (mod 2)` for all `n ≥ 2`. -/
+theorem partII_hyp_two_needed :
+    (∀ i : ZMod 2, 4 * i ^ 2 - 2 * i - 1 ≠ 0) ∧ ∃ N, ∀ n ≥ N, (B n : ZMod 2) = 0 :=
+  ⟨by decide, ⟨2, fun n hn => B_mod_two n hn⟩⟩
+
+end PartII
+
 end Choc
 
-#print axioms Choc.riccati_int
-#print axioms Choc.partI_bound
 #print axioms Choc.partI
+#print axioms Choc.partII
+#print axioms Choc.partII_hyp_two_needed
