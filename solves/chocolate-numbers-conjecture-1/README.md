@@ -26,10 +26,11 @@ The paper proved the cases p = 2, 5 and 11.
 
 | Check | Status |
 |---|---|
-| Lean 4 (`Proof.lean`) | **Both parts verified**: `partI` (eventual vanishing when 4i²−2i−1 has a root mod p), `partII` (for p ≠ 2 with no root, B_n is not eventually 0), and `partII_hyp_two_needed` (p = 2 must be excluded there: the paper's p = 2 case). Axioms: `propext`, `Classical.choice`, `Quot.sound` only. No `sorry`, no `native_decide`. The step "a root exists iff p = 5 or p ≡ ±1 mod 5" is standard quadratic reciprocity and is not formalized. |
+| Lean 4 (`Proof.lean`) | **Fully verified**: `conjecture1` states Conjecture 1 exactly, `(∃ N, ∀ n ≥ N, (B n : ZMod p) = 0) ↔ (p = 2 ∨ p = 5 ∨ p % 5 = 1 ∨ p % 5 = 4)`, built from `partI`, `partII`, `partII_hyp_two_needed` and quadratic reciprocity. Axioms: `propext`, `Classical.choice`, `Quot.sound` only. No `sorry`, no `native_decide`. |
 | Referee 1 (Claude, independent instance) | Part I: all steps CONFIRMED ([report](review_claude_1/REVIEW.md)) |
 | Referee 2 (Claude, independent instance) | Part II: all steps CONFIRMED ([report](review_claude_2/REVIEW.md)) |
 | Second model family referee | Pending |
+| Paper | [paper.pdf](paper.pdf) |
 | Computation | `verify.py` checks the Part I bound for p ≤ 89. `onlyif.py` checks the Part II obstruction for 24 primes up to 197. Each referee wrote its own check code. |
 | Prior work | No earlier proof of Conjectures 1–3 found (arXiv, Semantic Scholar, OEIS history, Zenodo, GitHub, web). |
 

@@ -734,8 +734,77 @@ theorem partII_hyp_two_needed :
 
 end PartII
 
+/-! ## Conjecture 1 -/
+
+section Conj
+
+lemma root5 : (4 : ZMod 5) * 4 ^ 2 - 2 * 4 - 1 = 0 := by decide
+
+variable {p : ℕ} [Fact p.Prime]
+
+lemma root_iff_sq (hp2 : p ≠ 2) :
+    (∃ i : ZMod p, 4 * i ^ 2 - 2 * i - 1 = 0) ↔ IsSquare (5 : ZMod p) := by
+  have h2 := two_ne hp2
+  have h4 : (4 : ZMod p) ≠ 0 := by
+    rw [show (4 : ZMod p) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
+  constructor
+  · rintro ⟨i, hi⟩
+    refine ⟨4 * i - 1, ?_⟩
+    linear_combination (-4 : ZMod p) * hi
+  · rintro ⟨x, hx⟩
+    have hw : (4 : ZMod p) * 4⁻¹ = 1 := mul_inv_cancel₀ h4
+    refine ⟨(x + 1) * 4⁻¹, ?_⟩
+    linear_combination ((x + 1) ^ 2 * (4 : ZMod p)⁻¹ + 1) * hw - (4 : ZMod p)⁻¹ * hx
+
+lemma sq_mod5 (a : ℕ) (h0 : a % 5 ≠ 0) :
+    IsSquare (a : ZMod 5) ↔ (a % 5 = 1 ∨ a % 5 = 4) := by
+  rw [← ZMod.natCast_mod]
+  have : a % 5 < 5 := Nat.mod_lt _ (by norm_num)
+  interval_cases h : a % 5
+  · exact absurd rfl h0
+  · exact ⟨fun _ => Or.inl rfl, fun _ => ⟨1, by decide⟩⟩
+  · refine ⟨fun ⟨r, hr⟩ => absurd hr ?_, fun hh => by omega⟩
+    revert r; decide
+  · refine ⟨fun ⟨r, hr⟩ => absurd hr ?_, fun hh => by omega⟩
+    revert r; decide
+  · exact ⟨fun _ => Or.inr rfl, fun _ => ⟨2, by decide⟩⟩
+
+lemma root_iff (hp2 : p ≠ 2) :
+    (∃ i : ZMod p, 4 * i ^ 2 - 2 * i - 1 = 0) ↔ (p = 5 ∨ p % 5 = 1 ∨ p % 5 = 4) := by
+  have hp := (Fact.out : p.Prime)
+  by_cases h5 : p = 5
+  · subst h5; simp only [true_or, iff_true]; exact ⟨4, root5⟩
+  rw [root_iff_sq hp2]
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have key : IsSquare ((p : ℕ) : ZMod 5) ↔ IsSquare (((5 : ℕ) : ℕ) : ZMod p) :=
+    ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one (p := 5) (q := p) (by norm_num) hp2
+  have hmod : p % 5 ≠ 0 := by
+    intro h
+    have := (Nat.prime_dvd_prime_iff_eq (by norm_num) hp).1 (Nat.dvd_of_mod_eq_zero h)
+    exact h5 this.symm
+  have e : ((5 : ℕ) : ZMod p) = 5 := by norm_num
+  rw [e] at key
+  rw [← key, sq_mod5 p hmod]
+  simp [h5]
+
+theorem conjecture1 :
+    (∃ N, ∀ n ≥ N, (B n : ZMod p) = 0) ↔ (p = 2 ∨ p = 5 ∨ p % 5 = 1 ∨ p % 5 = 4) := by
+  by_cases hp2 : p = 2
+  · subst hp2; simp only [true_or, iff_true]; exact ⟨2, fun n hn => B_mod_two n hn⟩
+  simp only [hp2, false_or]
+  rw [← root_iff hp2]
+  constructor
+  · intro h
+    by_contra hn
+    push_neg at hn
+    exact partII hp2 hn h
+  · exact partI
+
+end Conj
+
 end Choc
 
 #print axioms Choc.partI
 #print axioms Choc.partII
 #print axioms Choc.partII_hyp_two_needed
+#print axioms Choc.conjecture1

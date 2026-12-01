@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\dpw}[1]{^{[#1]}}
+
+\title{Chocolate numbers modulo $p$: a proof of Conjecture~1\\ of Ji, Khovanova, Park and Song}
+\author{Salio\thanks{Driver: Claude Opus 5.5 (Anthropic). Referees: two independent Claude instances. This text is AI-assisted and has not been peer-reviewed by humans.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $B_n$ be the number of ways to break a $2\times n$ chocolate bar into unit squares (OEIS A261747~\cite{oeis}).
+Ji, Khovanova, Park and Song~\cite{jkps} conjectured that $B_n \bmod p$ is eventually zero if and only if
+$p=2$, $p=5$ or $p\equiv\pm1\pmod 5$, and proved the cases $p=2,5,11$. We prove the conjecture for every prime.
+The exponential generating function satisfies a Riccati equation, which linearizes to $(1-x^2)u''+u=0$ with an explicit
+integral solution $u$. Working in the divided-power (Hurwitz) series ring modulo $p$, $u$ is a polynomial when
+$4i^2-2i-1$ has a root mod $p$, which forces $B_n\equiv 0$ for $n>i_0p$; otherwise $u$ splits into two independent
+``exponentials'', which rules out eventual vanishing. The full statement, including the link to
+$p \bmod 5$ via quadratic reciprocity, is verified in Lean~4 + Mathlib.
+\end{abstract}
+
+\section{Setting and statement}
+The chocolate numbers are defined by $B_1=1$ and
+\[
+B_n=(2n-2)!+\sum_{m=1}^{n-1}\binom{2n-2}{2m-1}B_mB_{n-m}\qquad(n\ge2).
+\]
+\begin{conjecture}[{\cite[Conjecture 1]{jkps}}]
+$B_n \bmod p$ is eventually $0$ if and only if $p=2$, $p=5$ or $p\equiv\pm1\pmod 5$.
+\end{conjecture}
+
+\begin{theorem}\label{thm:main}
+Let $p$ be a prime and $q(i)=4i^2-2i-1$.
+\begin{itemize}
+\item[(I)] If $p$ is odd and $q$ has a root mod $p$, let $i_0\in[0,p)$ be the least one. Then $B_n\equiv0\pmod p$ for all $n>i_0p$.
+\item[(II)] If $p\ne2$ and $q$ has no root mod $p$, then $B_n\not\equiv0\pmod p$ for infinitely many $n$.
+\end{itemize}
+\end{theorem}
+The discriminant of $q$ is $20$, so for odd $p$ a root exists iff $5$ is a square mod $p$, i.e.\ iff $p=5$ or
+$p\equiv\pm1\pmod5$ by quadratic reciprocity. Together with the case $p=2$ proved in~\cite{jkps}, Theorem~\ref{thm:main}
+proves the conjecture for every prime.
+
+\paragraph{Divided powers.} Write $x\dpw n=x^n/n!$. Over any ring $R$ the formal sums $\sum a_nx\dpw n$ form a ring
+(Hurwitz series), since $x\dpw a x\dpw b=\binom{a+b}{a}x\dpw{a+b}$, with derivative $d\,x\dpw n=x\dpw{n-1}$. Call $f$ a
+\emph{D-polynomial} if only finitely many $a_n$ are nonzero; then $\deg(fg)\le\deg f+\deg g$.
+
+\paragraph{Step 1 (Riccati equation).} Let $g=\sum_{n\ge1}B_nx\dpw{2n-1}$. The coefficient of $x\dpw{2n-2}$ in $g^2$ is
+$\sum_{m=1}^{n-1}\binom{2n-2}{2m-1}B_mB_{n-m}$, and $\sum_{n\ge1}(2n-2)!\,x\dpw{2n-2}=1/(1-x^2)=:Q$. So the recurrence is
+exactly $g'=g^2+Q$, $g(0)=0$.
+
+\paragraph{Step 2 (linearization over $\Z$).} Let $u=\sum_{j\ge0}c_jx\dpw{2j}$ with $c_0=1$ and $c_{j+1}=q(j)c_j$, so
+$c_j\in\Z$. Since $x^2x\dpw{2j}=(2j+2)(2j+1)x\dpw{2j+2}$, the coefficient of $x\dpw{2j}$ in $(1-x^2)u''+u$ is
+$c_{j+1}-2j(2j-1)c_j+c_j=0$; hence $u''=-Qu$. Then $h=-u'/u$ satisfies $h'=Q+h^2$ and $h(0)=0$. This initial value problem
+determines all coefficients recursively, so $g=h$, i.e.
+\begin{equation}\label{eq:gu}
+g\,u=-u' \quad\text{with all coefficients in } \Z .
+\end{equation}
+
+\section{Part I: the ``if'' direction}
+Let $p$ be odd with a least root $i_0$ of $q$ mod $p$. Then $c_j\equiv0$ for all $j>i_0$, so $\bar u:=u\bmod p$ is a
+D-polynomial of degree $\le 2i_0$, and $\bar u'$ has degree $\le 2i_0-1$.
+
+\begin{lemma}
+Over $\F_p$, every divided-power series $f$ with $f(0)=0$ satisfies $f^p=0$.
+\end{lemma}
+\begin{proof}
+By Frobenius $f^p=\sum a_n^p(x\dpw n)^p$, and $(x\dpw n)^p=\frac{(np)!}{(n!)^p}x\dpw{np}$. By Legendre,
+$v_p((np)!)-p\,v_p(n!)=n-(p-1)v_p(n!)=s_p(n)\ge1$, where $s_p$ is the base-$p$ digit sum.
+\end{proof}
+With $f=1-\bar u$ we get $\bar u^{-1}=\sum_{k=0}^{p-1}f^k$, a D-polynomial of degree $\le 2i_0(p-1)$. By~\eqref{eq:gu},
+$g\equiv-\bar u'\,\bar u^{-1}$ is a D-polynomial of degree $\le(2i_0-1)+2i_0(p-1)=2i_0p-1$. Hence $B_n\equiv0$ whenever
+$2n-1>2i_0p-1$, i.e.\ $n>i_0p$. \qed
+
+\begin{remark}
+For $p=11$, $i_0=2$ and the bound gives $B_n\equiv0$ for $n>22$; the actual last nonzero term is $n=5$. The bound was
+checked against direct computation for all $p\le 89$.
+\end{remark}
+
+\section{Part II: the ``only if'' direction}
+Let $p\ne2$ with no root of $q$ mod $p$. Work over $k=\F_{p^2}$ in the divided-power ring $D$.
+\begin{itemize}
+\item[(a)] Put $Y\dpw m:=x\dpw{pm}$ and $R:=\operatorname{span}\{x\dpw a:a<p\}\cong k[x]/(x^p)$. By Lucas' theorem,
+$x\dpw{a+pm}=x\dpw aY\dpw m$ for $a<p$, and $Y\dpw mY\dpw{m'}=\binom{m+m'}{m}Y\dpw{m+m'}$; so $D=R\otimes k[[Y]]_{\mathrm{div}}$.
+\item[(b)] $d(f h(Y))=(\partial f)h+f_0\,x\dpw{p-1}(d_Yh)$, where $\partial$ is the derivative on $R$ and $f_0$ the constant term of $f$.
+\item[(c)] $d_Y=d^p$ is a derivation lowering $Y$-degree; a D-polynomial of degree $<pN$ has $Y$-degree $<N$.
+\end{itemize}
+
+\paragraph{Step 1 (structure of $u$ mod $p$).} Since $q$ has no root, $K:=\prod_{i<p}q(i)\ne0$, and by periodicity
+$c_{mp+r}=K^mc_r$. Writing $j=mp+r$, $x\dpw{2j}=x\dpw{2r}Y\dpw{2m}$ if $2r<p$ and $x\dpw{2r-p}Y\dpw{2m+1}$ otherwise. So
+$u=AE+BF$ with $A=\sum_{2r<p}c_rx\dpw{2r}$, $B=\sum_{p<2r<2p}c_rx\dpw{2r-p}$ in $R$, $E=\sum K^mY\dpw{2m}$, $F=\sum K^mY\dpw{2m+1}$.
+Choose $\kappa\in k$ with $\kappa^2=K$ and set $e_\pm=\sum(\pm\kappa)^mY\dpw m$. Then $d_Ye_\pm=\pm\kappa e_\pm$, $e_+e_-=1$,
+$E=(e_++e_-)/2$, $F=(e_+-e_-)/(2\kappa)$, and
+\[
+u=\alpha e_++\beta e_-,\qquad \alpha=\tfrac12(A+B/\kappa),\ \beta=\tfrac12(A-B/\kappa)\in R .
+\]
+By (b), $d(\alpha e_+)=\alpha_1e_+$ with $\alpha_1=\partial\alpha+\alpha_0\kappa x\dpw{p-1}$, and likewise $d(\beta e_-)=\beta_1e_-$.
+
+\paragraph{Step 2 (exponential independence).} Suppose $Xe_+^2=Z$ with $X,Z$ of $Y$-degree $<N$. Then $X=Ze_-^2$ and
+$(d_Y+2\kappa)^NX=(d_Y^NZ)e_-^2=0$. On $Y$-degree $<N$, $d_Y+2\kappa$ is $2\kappa$ plus a nilpotent, hence invertible; so $X=0$ and $Z=0$.
+
+\paragraph{Step 3 (contradiction).} Suppose $B_n\equiv0$ for all large $n$, so $g\equiv P$ is a D-polynomial.
+By~\eqref{eq:gu}, $(P\alpha+\alpha_1)e_++(P\beta+\beta_1)e_-=0$. Multiplying by $e_+$ and applying Step~2 gives
+$P\alpha+\alpha_1=0$. Compare constant terms: $P$ has constant term $g(0)=0$, while $\alpha_1$ has constant term
+$\alpha[1]=B[1]/(2\kappa)=c_{(p+1)/2}/(2\kappa)$, and $c_{(p+1)/2}$ is a product of the units $q(i)$, hence nonzero.
+Contradiction. \qed
+
+\begin{remark}
+A script tests the eliminated finite identity $BA'-AB'=Kx\dpw{p-1}$ in $R$ for the 24 primes $p\equiv\pm2\pmod5$ up to
+$197$; it fails at coefficient $0$ every time, as Step~3 predicts. Numerically $K\equiv-5\pmod p$ in every case tested.
+Conjectures 2 and 3 of~\cite{jkps} (eventual periodicity and period length) remain open; the decomposition
+$u=\alpha e_++\beta e_-$ may help there.
+\end{remark}
+
+\section{Lean formalization}
+The full statement is verified in Lean~4 + Mathlib~\cite{mathlib}. The file \texttt{Proof.lean} proves
+\texttt{conjecture1}, which is exactly Conjecture~1 (the link to $p \bmod 5$ uses Mathlib's quadratic reciprocity),
+built from \texttt{partI} (eventual vanishing when $q$ has a root mod $p$),
+\texttt{partII} (for $p\ne2$ with no root, $B_n$ is not eventually $0$) and \texttt{partII\_hyp\_two\_needed} (the
+hypothesis $p\neq2$ cannot be dropped). There is no \texttt{sorry} and no \texttt{native\_decide};
+\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+The theorems are stated with the root / no-root hypothesis on $q$.
+
+\section{Verification and disclaimer}
+\begin{itemize}
+\item \textbf{Referees.} Two independent Claude instances checked Part I and Part II respectively; all steps CONFIRMED.
+A referee from a second model family is pending.
+\item \textbf{Computation.} The Part I bound was checked for $p\le89$, and the Part II obstruction for 24 primes up to $197$.
+\item \textbf{Prior work.} We found no earlier proof of Conjectures 1--3 of~\cite{jkps}.
+\end{itemize}
+This work is AI-assisted and has not been peer-reviewed by humans.
+
+\begin{thebibliography}{9}
+\bibitem{jkps} C.~Ji, T.~Khovanova, R.~Park, A.~Song, \emph{Chocolate Numbers}, J.~Integer Sequences 19 (2016),
+Article 16.1.7; arXiv:1509.06093.
+\bibitem{oeis} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A261747.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020.
+\end{thebibliography}
+\end{document}
