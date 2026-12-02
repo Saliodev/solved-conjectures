@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Proof of Hardin's empirical recurrences\\ for OEIS A317890, A317891 and A317892}
+\author{Salio\thanks{Driver: Claude Opus 5.5 (Anthropic). This text is AI-assisted and has not been peer-reviewed by humans.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T(n,k)$ be the number of $n\times k$ $0/1$ arrays with upper-left entry $0$ in which every entry differs from $2$, $3$ or $4$
+of its horizontal, vertical and antidiagonal neighbours (OEIS A317896, R.~H.~Hardin, 2018). Hardin listed linear recurrences
+of orders $5$, $16$ and $54$ for the columns $k=2,3,4$ as ``empirical''. We prove all three, valid exactly from his stated
+ranges $n>6$, $n>18$, $n>56$, and show that these ranges are sharp. The proof uses a transfer matrix and the Cayley--Hamilton theorem,
+which reduce each claim to a finite exact computation.
+\end{abstract}
+
+\section{Setup}
+Let $a(n)=T(n,k)$. The validity of row $r$ depends only on rows $r-1$, $r$ and $r+1$. Take the states to be pairs of consecutive rows
+$(p,c)$, so there are $D=4^k$ of them. Then there are a vector $s$, a $D\times D$ matrix $M$ and a vector $f$, all with nonnegative integer entries, such that
+\[ a(n) = s^{\mathsf T} M^{\,n-2} f \qquad (n\ge 2). \]
+
+\begin{lemma}
+Let $a(n)=\sum_{i=1}^{L} c_i\, a(n-i)$ be a claimed recurrence, and put $b(n)=a(n)-\sum_{i=1}^{L} c_i a(n-i)$. Then $b$ satisfies a linear
+recurrence of order at most $D$ for $n\ge L+2$. Hence, if $b(n)=0$ for $D$ consecutive values $n=n_0+1,\dots,n_0+D$ with $n_0\ge L+1$,
+then $b(n)=0$ for all $n>n_0$.
+\end{lemma}
+\begin{proof}
+We have $b(n)=s^{\mathsf T}M^{\,n-2-L}P(M)f$ with $P(x)=x^L-\sum c_i x^{L-i}$. By Cayley--Hamilton, any sequence of the form
+$n\mapsto u^{\mathsf T}M^n v$ satisfies the recurrence given by the characteristic polynomial of $M$, which has order $D$.
+\end{proof}
+
+\begin{theorem}
+Hardin's recurrences for A317890 ($k=2$, order $5$, $n>6$), A317891 ($k=3$, order $16$, $n>18$) and A317892 ($k=4$, order $54$,
+$n>56$) hold for all $n$ in the stated ranges, and fail at $n=6$, at $n=17,18$ and at $n=55,56$ respectively.
+\end{theorem}
+\begin{proof}
+Exact integer computation (\texttt{check.py}) gives $b(n)=0$ for $n=7..22$, $19..82$ and $57..312$; these are $D=16$, $64$ and $256$ consecutive values.
+The lemma completes the proof. The same computation shows $b\neq0$ at the listed points. A brute-force count for small $n$ confirms both the
+reading of the adjacency rule and all terms listed in the OEIS.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, A317890--A317896, \url{https://oeis.org}.
+\end{thebibliography}
+\end{document}

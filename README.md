@@ -17,6 +17,9 @@ Results on open conjectures from the recent research literature. Each one comes 
 <td width="50%" valign="top"><a href="solves/chocolate-numbers-conjecture-1/paper.pdf"><picture><img src="assets/papers/chocolate-numbers-card.png" alt="First page of the chocolate numbers paper" width="100%"></picture></a><br><a href="solves/chocolate-numbers-conjecture-1/README.md"><strong>Chocolate numbers mod p: Conjecture 1 is true for every prime</strong></a><br><a href="https://arxiv.org/abs/1509.06093">arXiv:1509.06093</a> · Full proof · Lean 4<br>The number of ways to break a 2×n chocolate bar is eventually 0 mod p exactly when p = 2, 5 or p ≡ ±1 (mod 5). The paper had p = 2, 5, 11.</td>
 </tr>
 </table>
+<tr>
+<td width="50%" valign="top"><a href="solves/oeis-a317896-recurrences/paper.pdf"><picture><img src="assets/papers/oeis-a317896-card.png" alt="First page of the OEIS A317896 recurrences paper" width="100%"></picture></a><br><a href="solves/oeis-a317896-recurrences/README.md"><strong>Hardin's empirical recurrences for OEIS A317890–A317892: proved</strong></a><br><a href="https://oeis.org/A317896">OEIS A317896</a> · Full proof · exact computation<br>Recurrences of order 5, 16 and 54 for 0/1 grids, open since 2018, hold exactly from the stated starting points, which are sharp.</td>
+</tr>
 
 ## Verification Ledger
 
@@ -24,7 +27,7 @@ Results on open conjectures from the recent research literature. Each one comes 
 |---|---|---|---|---|
 | [Finch's Conjecture 23](solves/finch-conjecture-23/README.md) · [2610.34300v1](https://arxiv.org/abs/2610.34300v1) | Proof (k ≥ 3) + counterexample (k = 2) | `propext`, `Classical.choice`, `Quot.sound` | Claude (independent instance); OpenAI GPT model | [PDF](solves/finch-conjecture-23/paper.pdf) · [Lean](solves/finch-conjecture-23/Proof.lean) · [Proof](solves/finch-conjecture-23/PROOF.md) · [Python](solves/finch-conjecture-23/verify.py) · [Review 1](solves/finch-conjecture-23/REVIEW.md) · [Review 2](solves/finch-conjecture-23/review_gpt/REVIEW_GPT.md) |
 | [Chocolate numbers, Conjecture 1](solves/chocolate-numbers-conjecture-1/README.md) · [1509.06093](https://arxiv.org/abs/1509.06093) | Full proof (all primes) | `propext`, `Classical.choice`, `Quot.sound` (full statement) | Claude (2 independent instances); second family pending | [PDF](solves/chocolate-numbers-conjecture-1/paper.pdf) · [Lean](solves/chocolate-numbers-conjecture-1/Proof.lean) · [Proof](solves/chocolate-numbers-conjecture-1/PROOF.md) · [Python](solves/chocolate-numbers-conjecture-1/verify.py) · [Review 1](solves/chocolate-numbers-conjecture-1/review_claude_1/REVIEW.md) · [Review 2](solves/chocolate-numbers-conjecture-1/review_claude_2/REVIEW.md) |
-| [A317896 columns 2–4, empirical recurrences](solves/oeis-a317896-recurrences/README.md) · [A317896](https://oeis.org/A317896) | Full proof (exact computation) | — (Python, exact integers) | pending | [Proof](solves/oeis-a317896-recurrences/PROOF.md) · [Python](solves/oeis-a317896-recurrences/check.py) |
+| [A317896 columns 2–4, empirical recurrences](solves/oeis-a317896-recurrences/README.md) · [A317896](https://oeis.org/A317896) | Full proof (exact computation) | — (Python, exact integers) | pending | [PDF](solves/oeis-a317896-recurrences/paper.pdf) · [Proof](solves/oeis-a317896-recurrences/PROOF.md) · [Python](solves/oeis-a317896-recurrences/check.py) |
 
 ## Verification standard
 
