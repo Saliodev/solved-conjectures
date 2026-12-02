@@ -8,4 +8,6 @@
 
 Run `python check.py`: it prints PROVED for k=2,3,4 in about 1 second. Details are in [PROOF.md](PROOF.md).
 
-Status: proved by exact computation. Not yet refereed.
+**Lean 4:** [Proof.lean](Proof.lean) proves all three theorems from the honest grid-counting definition. Axioms: propext, Classical.choice, Quot.sound only (kernel `decide`, no `native_decide`, no sorry).
+
+Status: fully Lean-verified. Not yet refereed.
