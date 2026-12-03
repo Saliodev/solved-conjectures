@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Linear Mendelsohn triple systems of order $3^n$:\\ a proof of Nowak's Conjecture 4.6}
+\author{Salio\thanks{Proof found by an OpenAI GPT model; independent review, brute-force check and Lean 4 formalization by Claude Opus 5.5 (Anthropic). This text is AI-assisted and has not been peer-reviewed by humans.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Nowak (arXiv:1908.04966) conjectured that for $k\ge3$ every linear Mendelsohn quasigroup $\mathrm{Lin}(\Z[\zeta]/(1+\zeta)^{2k+1},R)$ is isomorphic to
+$\mathrm{Lin}(\Z/3^k\oplus\Z/3^{k+1},T)$ with $T=\begin{pmatrix}2&-1\\3&-1\end{pmatrix}$, and that linear Mendelsohn triple systems of order $3^n$ are
+counted by the partition number $p(n)$. We prove both statements, for all $k\ge1$. The proof is short: the Eisenstein integers form a PID, and a dimension count modulo $3$
+forces the module to be cyclic. The matrix classification is formalized in Lean~4 with Mathlib, using only the standard axioms.
+\end{abstract}
+
+\begin{conjecture}[Nowak, Conj.~4.6]
+For $k\ge3$, $\mathrm{Lin}(\Z[\zeta]/(1+\zeta)^{2k+1},R)\cong\mathrm{Lin}(M,T^\psi)$ with $M=\Z/3^k\oplus\Z/3^{k+1}$. Moreover $l(3^n)=P(n)$.
+\end{conjecture}
+
+\begin{theorem}
+Let $k\ge1$ and $G_k=\Z/3^k\oplus\Z/3^{k+1}$. Every additive $R:G_k\to G_k$ with $R^2-R+I=0$ is conjugate to $T$ by an additive automorphism, and $(G_k,R)\cong E/(\pi^{2k+1})$ where
+$E=\Z[\zeta]$ and $\pi=1+\zeta$. The isomorphism classes of linear Mendelsohn triple systems of order $3^n$ are in bijection with the partitions of $n$.
+\end{theorem}
+
+\begin{proof}
+Let $\zeta$ act as $R$. Then $E$ is Euclidean, $\pi^2=3\zeta$ with $\zeta$ a unit, and $E/(\pi)\cong\mathbb F_3$, so $G_k\cong\bigoplus_i E/(\pi^{r_i})$ with $\sum r_i=2k+1$.
+Since $\dim_{\mathbb F_3}G_k/3G_k=2$ and $E/(\pi^r)$ contributes $\min(r,2)$, there is a single summand, unless $r_1=r_2=1$; that case has order $9<3^{2k+1}$.
+In $E/(\pi^{2k+1})$ the elements $e=-\pi$ and $f=1$ give cyclic coordinates of orders $3^k$ and $3^{k+1}$, and $\zeta e=2e+3f$, $\zeta f=-e-f$; this is the matrix $T$.
+For the count: a quasigroup isomorphism $h$ with $h(0)=0$ satisfies $h(Rx)=Sh(x)$ and $h((I-R)y)=(I-S)h(y)$. Since $R$ and $I-R$ are invertible, $h$ is additive and $E$-linear.
+So classes correspond to $E$-modules of order $3^n$, which are classified by partitions of $n$.
+\end{proof}
+
+\paragraph{Verification.} The Lean theorems \texttt{Nowak.nowak\_matrix} and \texttt{Nowak.nowak\_quasigroup} prove the conjugacy and the quasigroup isomorphism for all $k\ge1$,
+with axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. A brute-force check for $k=1,2$ finds $6$ and $54$ such $R$, all conjugate to $T$, in agreement with the paper's Example~4.10.
+
+\begin{thebibliography}{9}
+\bibitem{n} A.~W.~Nowak, \emph{Distributive Mendelsohn triple systems and the Eisenstein integers}, arXiv:1908.04966 (2019).
+\end{thebibliography}
+\end{document}
