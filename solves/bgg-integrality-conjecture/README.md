@@ -11,10 +11,11 @@
 **Verification**
 - `verify.py` (exact checks up to k = 200; takes about 19 minutes): ALL CHECKS PASSED.
 - Independent referee: [review_claude_1/REVIEW.md](review_claude_1/REVIEW.md), CONFIRMED, with its own checker written from scratch.
-- **Lean 4, partial:**
-  - [BggCore.lean](BggCore.lean) proves the integrality core (W_k ∈ 2Z[z,1/z], so 64^k d^F_k ∈ Z) and the conjecture for k ≤ 2. It also proves the conjecture for all k, conditional on the remaining link `conjecture_of_dF_rec`.
-  - [BggLadder.lean](BggLadder.lean) proves both ladder identities.
+- **Lean 4, full integrality theorem:**
+  - [BggFull.lean](BggFull.lean) proves `Bgg.conjecture : ∀ k, ∃ m : ℤ, 64^k · d k = m` and `Bgg.conjecture_even`, where d is defined by the paper's exact recurrence (Cor. 16). No sorry, no native_decide.
+  - It builds on [BggCore.lean](BggCore.lean) (integrality core) and [BggLadder.lean](BggLadder.lean) (ladder identities).
   - Axioms: propext, Classical.choice, Quot.sound only.
-  - **Not yet formalized:** the formal-series step that links the two for all k (work in progress), the paper's asymptotics (Temme 2013, cited) and the mod-32 result.
+  - Not formalized: the paper's analytic link from ρ_n to that recurrence (Cor. 10 / Temme 2013, cited) and the mod-32 result.
+  - Build: copy BggCore.lean and BggLadder.lean to Leanproofs/Bgg/Core.lean and Ladder.lean, then compile BggFull.lean.
 
 **Docs:** [PROOF.md](PROOF.md), [STATEMENT.md](STATEMENT.md), [paper.pdf](paper.pdf).
