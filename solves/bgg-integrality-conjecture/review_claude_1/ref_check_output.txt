@@ -1,0 +1,37 @@
+PASS exp(mu) starts 1,-1/12,1/288,67/51840
+PASS c_0..c_5 match paper
+PASS odd convolutions vanish (sanity)
+   d_0..d_3 (Cor10) = [Fraction(1, 1), Fraction(-7, 32), Fraction(43, 2048), Fraction(-915, 65536)]  (5.3s)
+PASS sigma-rec1 == rho-rec1 with rho_m = sigma_m/m
+PASS Op[n^{-1/2-j}]: h^0,h^1 coefficients vanish and h^2 coefficient = 8j (j<=K)
+PASS Cor10 d_k == formal solution of (rho-rec1), k<=60
+PASS Lemma A identity
+PASS W_k = 2*64^k V_k has integer coeffs, all even for 1<=k<=60
+PASS W_k(1) == 64^k d_k(Cor10), k<=60
+   r_0..r_6 = [1, -14, 86, -3660, -1042202, -247948260, -108448540420]  (71.2s)
+PASS W_1 = -6/z - 8z
+PASS r_k == (-7)^k C(2k,k) + 16[k=2] mod 32 and == C(2k,k) mod 32 (k>=3), k<=60 (W)
+PASS r_k integer for k<=400 (via formal recurrence)
+PASS r_k == C(2k,k) mod 32 for 3<=k<=400
+PASS r_k < 0 for 3<=k<=400 (observation)
+   (58.9s)
+PASS rho_2 = (9G-6)/4
+PASS (rho-rec1) holds exactly for 3<=n<40 (G symbolic)
+PASS (rho-rec1) is an identity for products of solutions of the 3-term recurrence (generic n)
+PASS Pinney_n(P) = 0 under delta (consistency)
+PASS Identity 1: Pinney_{n-1}(R_n P) = 0
+PASS Pinney_{n-2}(S2) = 0 (extra)
+   rec denominator: 4*Nn**2*P*(Nn - 2)*(Nn - 1)**2
+   S1 denominator: 4*Nn**2*P*(Nn - 1)**2
+   S2 denominator: 4*Nn**2*P*(Nn - 2)**2*(Nn - 1)**2
+   S3 denominator: 4*Nn**2*P*(Nn - 3)**2*(Nn - 2)**2*(Nn - 1)**2
+   rec denominator: 4*Nn**2*P*(Nn - 2)*(Nn - 1)**2
+PASS Identity 2: numerator of rec vanishes at z=1
+PASS rec is NOT identically 0 for general z (sanity: z=1 essential)
+   (0.6s)
+   n=200: -2n^{3/2} rho_n = 0.9989067731175471271230475, sum_{k<8} d_k n^-k = 0.9989067731175472134093476, diff=-8.63e-17
+   ratio diff/(d_8 n^-8) = 1.09519
+   n=2000: -2n^{3/2} rho_n = 0.9998906302472743237549532, sum_{k<8} d_k n^-k = 0.999890630247274323754954, diff=-7.95e-25
+   ratio diff/(d_8 n^-8) = 1.00857
+PASS Cor 10 matches true rho_n numerically (n=200,2000)
+ALL PASS

@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{The Brent--Glasser--Guttmann integer sequence:\\ a proof of the integrality conjecture}
+\author{Salio\thanks{Driver: Claude Opus 5.5 (Anthropic). Referee: an independent Claude instance. This text is AI-assisted and has not been peer-reviewed by humans.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a_n$ and $b_n$ be the Taylor coefficients of $e^{z/(1-z)}$ and of $e^{x}E_1(x)$, where $x=1/(1-z)$, and let $\rho_n=a_nb_n$. Brent, Glasser and Guttmann showed that
+$\rho_n\sim-\frac{1}{2n^{3/2}}\sum_k d_k n^{-k}$ with $d_k\in\mathbb Q$, and conjectured that $r_k=2^{6k}d_k$ is an integer (OEIS A321941). They checked
+$k\le1000$ and proved $k!\,r_k\in\Z$. We prove the conjecture: $r_k\in2\Z$ for every $k\ge1$. We also prove $r_k\equiv\binom{2k}{k}\pmod{32}$ for $k\ge3$.
+\end{abstract}
+
+\section*{Idea}
+By the paper's Lemmas 1--2, $\rho_n=-\Gamma(n)M_{-n,1/2}(1)W_{-n,1/2}(1)$, a product of two solutions of $y''=(n/z+1/4)y$. Normalised by its Wronskian, the product
+$P$ satisfies the Ermakov--Pinney equation
+\[2PP''-P'^2-4QP^2+n^{-2}=0,\qquad Q=\tfrac nz+\tfrac14.\]
+In the large-$n$ regime this equation fixes the formal series $P=z^{1/2}n^{-3/2}V(z;1/n)$ \emph{algebraically}, through a square root. The paper's recurrence in $n$,
+by contrast, divides by $8k$ at each step. Setting $W=2V(z;64x)$ gives
+\[W^2=1+4x\,H(W),\qquad H=8zWW''-4zW'^2+4WW'-(3/z+4z)W^2,\]
+with integer coefficients. An induction then gives $W_k\in2\Z[z^{\pm1}]$ for $k\ge1$.
+
+\begin{theorem}
+$64^k d_k=W_k(1)$. Hence $r_k\in\Z$ for all $k$, and $r_k\in2\Z$ for $k\ge1$.
+\end{theorem}
+The identification is made in the ring $\mathbb Q[z^{\pm1/2}]((n^{-1/2}))$, where the shift $n\mapsto n-1$ acts as an endomorphism. A down-ladder operator, rational in $P$ and $P'$,
+maps Pinney$_n$ solutions to Pinney$_{n-1}$ solutions. Applying it three times yields the paper's four-term recurrence for $\rho_n$ at $z=1$; both identities are exact
+rational-function identities. The paper's Lemma~15 (leading coefficient $8k$) gives uniqueness, so $d_k=2V_k(1)$.
+
+\begin{theorem}
+$r_k\equiv(-7)^k\binom{2k}{k}+16[k=2]\pmod{32}$; in particular $r_k\equiv\binom{2k}{k}\pmod{32}$ for $k\ge3$.
+\end{theorem}
+
+\section*{Verification}
+Exact computer checks cover $k\le200$. An independent referee confirmed every step and re-derived $d_k$ from the paper's definitions for $k\le60$. In Lean~4 (Mathlib), with axioms
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, we prove: the integrality $W_k\in2\Z[z^{\pm1}]$; both ladder identities; the conjecture for $k\le2$; and the conjecture for all $k$,
+conditional on the formal-series link. The analytic input (Temme's asymptotics, via the paper's Cor.~10) is cited, not formalized.
+
+\begin{thebibliography}{9}
+\bibitem{bgg} R.~P.~Brent, M.~L.~Glasser, A.~J.~Guttmann, \emph{A conjectured integer sequence arising from the exponential integral}, J.~Integer Seq.\ 22 (2019), 19.4.7; arXiv:1812.00316.
+\end{thebibliography}
+\end{document}

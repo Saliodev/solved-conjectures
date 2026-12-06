@@ -1,0 +1,19 @@
+PASS (1a) Pinney_n(n^{-3/2} z^{1/2} v) = -(4v^2 - 1 - E(v)/n)/n^2
+PASS (1b) w=2v, h=64x: 4v^2-1-hE(v) == w^2-1-4xH(w)
+PASS (2) Identity 1: Pinney_{n-1}(R_n P) == 0 in Q(z,n,P,P')
+PASS (3a) Identity 2: numerator of rho-rec1 combination vanishes at z=1
+     reduced denominators: R_nP: 4*P*n**2*(n - 1)**2 | P2: 4*P*n**2*(n - 2)**2*(n - 1)**2 | P3: 4*P*n**2*(n - 3)**2*(n - 2)**2*(n - 1)**2 | rec: 4*P*n**2*(n - 2)*(n - 1)**2
+PASS (3b) all reduced denominators are products of P, z, n, n-1, n-2, n-3
+     sigma-rec1 on n^{-1/2-k}: coefficients of n^{3-i} n^{-1/2-k}, i=0..2: [0, 0, 8*k]
+PASS (4) leading coefficients 0, 0, then nonzero multiple of k
+PASS (5) w_j in 2Z[z,1/z] for 1<=j<=200 (asserted inside recursion; 1111s)
+PASS (6a) r_k = w_k(1) equals paper Cor.16 value 64^k d_k for k<=200
+PASS (6b) c_0..c_5 = 1,-5/48,-479/4608,-15313/3317760,710401/127401984,-3532731539/214035333120
+PASS (6c) Cor.10 d_k = sum (-1)^j c_j c_(2k-j) equals w_k(1)/64^k for k<=40
+PASS (7a) w == (1+4x(3/z+4z))^(-1/2) mod 16 coefficientwise, k<=200
+PASS (7b) r_k == (-7)^k C(2k,k) + 16[k=2] mod 32, k<=200
+PASS (7c) r_k == C(2k,k) mod 32 for 3<=k<=200
+     observation: v2(r_k) == s2(k) for 1<=k<=200: True
+     observation: r_k < 0 for 3<=k<=200: True
+r_0..r_7 = [1, -14, 86, -3660, -1042202, -247948260, -108448540420, -67825082899288]
+ALL CHECKS PASSED
