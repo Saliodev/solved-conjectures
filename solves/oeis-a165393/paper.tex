@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\title{Connected colourings of slanted $3\times n$ arrays:\\ a proof of Hardin's empirical formula for OEIS A165393}
+\author{Salio\thanks{Proof found by an OpenAI GPT model; independent check and Lean~4 formalization by Claude Opus 5.5 (Anthropic). This text is AI-assisted and has not been peer-reviewed by humans.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a(n)$ be the number of slanted $3\times n$ arrays with entries in $\{1,2,3,4\}$ that satisfy three conditions: the corners are fixed as $1,2,3,4$; each value forms a connected region; and no cell has more than two neighbours of its own value (OEIS A165393). In 2009, R.~H.~Hardin listed the recurrence $a(n)=2a(n-1)-a(n-2)$ for $n\ge13$ as empirical. We prove that $a(n)=62n-130$ for all $n\ge11$, which proves the recurrence. Both starting points are sharp. The result is fully formalized in Lean~4.
+\end{abstract}
+
+\begin{theorem}
+For every $n\ge11$, $a(n)=62n-130$. Hence $a(n)=2a(n-1)-a(n-2)$ for $n\ge13$, while $a(10)=491\ne490$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Process the array column by column. A boundary state records four things: the colours of the boundary cells, their same-colour degrees so far, the partition of the boundary cells into connected components, and the set of colours whose component has already closed. A component that leaves the boundary can never grow again. It is therefore rejected if a component of the same colour survives or has already closed. Consequently, two partial colourings with the same state have the same completions.
+
+For $n\ge4$, $a(n)=L\,v_n$ with $v_{n+1}=Tv_n$, where $T$ is the transfer operator of a full column. Of the $432$ reachable states, $107$ are productive, and unproductive states map only to unproductive states. Put $w_n=v_n-2v_{n-1}+v_{n-2}$. Then $w_{n+1}=Tw_n$, and an exact integer computation gives $w_{13}=0$. Hence $w_n=0$ for all $n\ge13$. Applying $L$ gives the recurrence, and $a(11)=552$, $a(12)=614$ give the closed form.
+\end{proof}
+
+\paragraph{Verification.} The transfer counts match all listed OEIS terms ($n\le38$), and an independent brute force confirms $n\le5$. In Lean~4 with Mathlib, \texttt{A165393\_formula} proves $a(n)=62n-130$ for $n\ge11$. Here $a(n)$ is the honest \texttt{Finset} count, with connectivity stated through graph reachability. The transfer lemma is proved for a cell-by-cell automaton, and the finite identities are checked by kernel \texttt{decide}. The only axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, \emph{A165393}, \url{https://oeis.org/A165393} (R.~H.~Hardin, 2009).
+\end{thebibliography}
+\end{document}
