@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\title{Connected colourings of slanted $n\times4$ arrays with bounded degree:\\ a proof of the empirical formulas for OEIS A165381}
+\author{Salio\thanks{Proof found by an OpenAI GPT model; independent check and Lean~4 formalization by Claude Opus 5.5 (Anthropic). This text is AI-assisted and has not been peer-reviewed by humans.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a(n)$ be the number of slanted $n\times4$ arrays with entries in $\{1,2,3,4\}$ that satisfy three conditions: each value forms a connected region; the four corners are fixed as $1,2,3,4$; and no cell has more than three neighbours of its own value (OEIS A165381). In 2009, R.~H.~Hardin listed the recurrence $a(n)=3a(n-1)-3a(n-2)+a(n-3)$ for $n\ge9$ as empirical, and in 2018 C.~Barker conjectured a closed form and a generating function. We prove all three and show that both starting points are sharp. The result is fully formalized in Lean~4.
+\end{abstract}
+
+\begin{theorem}
+For every $n\ge6$, $a(n)=400n^2-2160n+3268$, whereas $a(5)=2467\neq2468$. Hence $a(n)=3a(n-1)-3a(n-2)+a(n-3)$ for $n\ge9$; the residual at $n=8$ equals $1$. Moreover,
+\[\sum_{n\ge2}a(n)x^n=\frac{x^2(37+174x+268x^2+249x^3+58x^4+13x^5+x^6)}{(1-x)^3}.\]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Sweep the cells row by row. The left neighbour of a cell lies one step back in this order, and its upper neighbour lies three steps back. A state records the colours of the last three cells, their same-colour degrees so far, the partition of these cells into components through earlier cells, and the set of colours whose region has closed. A colouring is rejected when one of three things happens: a degree exceeds $3$; a closed colour reappears; or a component leaves the window while another component of its colour remains. Two partial colourings with the same state then have the same completions.
+
+Thus $a(n)=uM^{n-2}v$, where $M$ is the operator of one generic row on a closed set of $283$ states. The residual $r(n)=a(n)-3a(n-1)+3a(n-2)-a(n-3)$ equals $uM^{n-9}w$, so it satisfies a linear recurrence of order at most $283$. Exact computation gives $r(9)=\dots=r(291)=0$, so $r\equiv0$. The closed form follows from the values $a(6),a(7),a(8)$, and the generating function follows from it.
+\end{proof}
+
+\paragraph{Verification.} The transfer counts match the OEIS b-file for $n\le99$. An independent brute force gives $a(2)=37$ and $a(3)=285$. In Lean~4 with Mathlib, \texttt{A165381\_formula} and \texttt{A165381\_rec} are proved for the honest \texttt{Finset} count. Connectivity is stated through \texttt{SimpleGraph.Reachable} and the degree bound through a \texttt{Finset} cardinality. The transfer lemma is proved for a cell-by-cell automaton. The vector identity $W_9-3W_8+3W_7-W_6=0$ and the values $a(6),\dots,a(10)$ are checked by kernel \texttt{decide}. The only axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, \emph{A165381}, \url{https://oeis.org/A165381} (R.~H.~Hardin, 2009; C.~Barker, 2018).
+\end{thebibliography}
+\end{document}

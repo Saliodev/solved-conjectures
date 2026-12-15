@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\title{Connected colourings of slanted $n\times5$ arrays:\\ a proof of Hardin's empirical recurrence for OEIS A165374}
+\author{Salio\thanks{Proof found by an OpenAI GPT model; independent check and Lean~4 formalization by Claude Opus 5.5 (Anthropic). This text is AI-assisted and has not been peer-reviewed by humans.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a(n)$ be the number of slanted $n\times5$ arrays with entries in $\{1,2,3,4\}$ in which each value forms a connected region and the four corners are fixed as $1,2,3,4$ (OEIS A165374). In 2009, R.~H.~Hardin listed the recurrence $a(n)=8a(n-1)-25a(n-2)+38a(n-3)-28a(n-4)+8a(n-5)$ for $n\ge11$ as empirical. We prove it, and we show that the starting index is sharp. This also proves Barker's empirical generating function. The result is fully formalized in Lean~4.
+\end{abstract}
+
+\begin{theorem}
+For every $n\ge11$, $a(n)=8a(n-1)-25a(n-2)+38a(n-3)-28a(n-4)+8a(n-5)$. At $n=10$ the residual equals $128$. Moreover,
+\[\sum_{n\ge2}a(n)x^n=\frac{x^2(105+782x+1609x^2+4620x^3+2932x^4-3008x^5+3104x^6+1344x^7+128x^8)}{(1-x)^2(1-2x)^3}.\]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Sweep the cells row by row. In the slanted grid, the left neighbour of a cell lies one step back in this order and its upper neighbour lies four steps back. A state records the colours of the last four cells, the partition of these cells into components through earlier cells, and the set of colours whose region has closed. A component that leaves the window can never grow again. It is rejected if another component of its colour is still present, and a closed colour may not reappear. Hence partial colourings with the same state have the same completions.
+
+It follows that $a(n)=uM^{n-2}v$, where $M$ is the operator of one generic row on a closed set of $319$ states. The residual $r(n)$ equals $uM^{n-11}w$ for a fixed vector $w$, so it satisfies a linear recurrence of order at most $319$. Exact integer computation gives $r(11)=\dots=r(329)=0$, and therefore $r\equiv0$. Multiplying the series by $(1-x)^2(1-2x)^3$ leaves exactly the stated numerator.
+\end{proof}
+
+\paragraph{Verification.} The transfer counts match the OEIS b-file for $n\le48$. An independent brute force gives $a(2)=105$ and $a(3)=1622$. In Lean~4 with Mathlib, \texttt{A165374\_rec} proves the recurrence for the honest \texttt{Finset} count, with connectivity stated through \texttt{SimpleGraph.Reachable}. The transfer lemma is proved for a cell-by-cell automaton. The finite vector identity $W_{10}-9W_9+33W_8-63W_7+66W_6-36W_5+8W_4=0$, which encodes $(x-1)^3(x-2)^3$, is checked by kernel \texttt{decide}. The only axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, \emph{A165374}, \url{https://oeis.org/A165374} (R.~H.~Hardin, 2009).
+\end{thebibliography}
+\end{document}
